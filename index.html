@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Riye · A SPELL FOR YOU</title>
+  <meta name="description" content="Riye — 사주 맞춤 오행팔찌와 핸드메이드 천연 원석 주얼리. 신백옥·자수정·금채옥 팔찌, 드롭 목걸이, 액막이 키링을 만드는 리예의 작업실. 1:1 맞춤 상담은 인스타 @riye.spell DM으로." />
+  <meta name="keywords" content="Riye, 리예, 오행팔찌, 사주팔찌, 원석팔찌, 천연원석, 핸드메이드 주얼리, 액막이 키링, 자수정, 신백옥, 금채옥" />
+  <meta name="author" content="Riye" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://riye-spell.github.io/" />
+  <meta name="theme-color" content="#AF7DE7" />
+
+  <!-- Open Graph (카카오톡·SNS 공유 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Riye" />
+  <meta property="og:title" content="Riye · A SPELL FOR YOU — 사주 맞춤 오행팔찌 &amp; 핸드메이드 주얼리" />
+  <meta property="og:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링 22종을 만나보세요." />
+  <meta property="og:url" content="https://riye-spell.github.io/" />
+  <meta property="og:image" content="https://riye-spell.github.io/assets/logo.jpg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:alt" content="Riye 브랜드 로고" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <!-- Twitter / 스레드 카드 -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Riye · A SPELL FOR YOU — 사주 맞춤 오행팔찌 &amp; 핸드메이드 주얼리" />
+  <meta name="twitter:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링 22종." />
+  <meta name="twitter:image" content="https://riye-spell.github.io/assets/logo.jpg" />
+
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <style>
+    :root {
+      --bg: #F5EFE6;
+      --bg-oat: #EAE1D8;
+      --card: #FCF9F4;
+      --ink: #382F2A;
+      --muted: #766960;
+      --lavender: #AF7DE7;
+      --lavender-deep: #8A58C6;
+      --lavender-soft: #EFE7FA;
+      --lavender-border: #DECFF4;
+      --border: rgba(56, 47, 42, 0.10);
+      --shadow: 0 10px 28px rgba(72, 54, 42, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1F1B18;
+        --bg-oat: #2A2420;
+        --card: #2F2823;
+        --ink: #F5EFE6;
+        --muted: #C2B6AC;
+        --lavender: #C39DF0;
+        --lavender-deep: #D5BAFA;
+        --lavender-soft: rgba(175, 125, 231, 0.18);
+        --lavender-border: rgba(195, 157, 240, 0.30);
+        --border: rgba(245, 239, 230, 0.12);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.30);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ribbon {
+      background: linear-gradient(90deg, #9C6ADE 0%, var(--lavender) 50%, #B98EEA 100%);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 9px 14px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--lavender-border);
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--lavender-soft), var(--lavender), var(--lavender-soft));
+    }
+
+    .logo-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--lavender), #E5D4FA);
+      box-shadow: 0 6px 18px rgba(175, 125, 231, 0.25);
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: var(--bg-oat);
+    }
+
+    .eyebrow {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--lavender-deep);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .brand-title {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      border: 1px solid var(--lavender-border);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--lavender);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(175, 125, 231, 0.30);
+    }
+
+    .btn-ghost {
+      background: var(--bg-oat);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Section */
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--lavender);
+      display: inline-block;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Oheng interactive card */
+    .oheng-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .oheng-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .oheng-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .oheng-tab.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+      color: var(--lavender-deep);
+    }
+
+    .oheng-detail {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-oat);
+      font-size: 13.5px;
+    }
+
+    .oheng-detail strong {
+      color: var(--lavender-deep);
+    }
+
+    /* Category filter */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--lavender);
+      border-color: var(--lavender);
+      color: #FFFFFF;
+    }
+
+    /* Product grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-thumb {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-oat);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #6B3FA0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(175, 125, 231, 0.35);
+    }
+
+    .product-body {
+      padding: 11px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--lavender-deep);
+    }
+
+    /* Channels */
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .channels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .channel-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 14px rgba(72, 54, 42, 0.04);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .channel-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex: 0 0 auto;
+    }
+
+    .channel-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .channel-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .channel-arrow {
+      font-size: 13px;
+      color: var(--lavender-deep);
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--lavender-deep);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">A SPELL FOR YOU 🦋 · 사주 맞춤 오행팔찌 &amp; 핸드메이드 주얼리</div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="logo-ring">
+        <img src="assets/logo.jpg" alt="Riye 브랜드 로고" />
+      </div>
+      <div class="eyebrow">A SPELL FOR YOU</div>
+      <h1 class="brand-title">Riye</h1>
+      <p class="brand-sub">당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵</p>
+      <div class="hero-tags">
+        <span class="tag">사주 맞춤 1:1 오행팔찌</span>
+        <span class="tag">천연 원석 주얼리</span>
+        <span class="tag">액막이 &amp; 비즈 키링</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://smartstore.naver.com/kiki_tarot_shop" target="_blank" rel="noopener">🛒 스마트스토어 바로가기</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/riye.spell/" target="_blank" rel="noopener">📸 인스타 @riye.spell</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">내게 필요한 오행 기운 찾기</h2>
+        <span class="section-note">눌러서 원석 확인</span>
+      </div>
+      <div class="oheng-box">
+        <div class="oheng-tabs" role="tablist">
+          <button class="oheng-tab active" data-el="fire" type="button">화(火)</button>
+          <button class="oheng-tab" data-el="metal" type="button">금(金)</button>
+          <button class="oheng-tab" data-el="wood" type="button">목(木)</button>
+          <button class="oheng-tab" data-el="water" type="button">수(水)</button>
+          <button class="oheng-tab" data-el="earth" type="button">토(土)</button>
+        </div>
+        <div class="oheng-detail" id="ohengDetail">
+          <strong>화(火) · 자수정 / 레드 포인트</strong> — 따뜻한 열정과 추진력, 마음을 밝혀 주는 기운이 필요할 때 추천해요.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">전체 컬렉션 (22)</h2>
+        <span class="section-note">누르면 상품 페이지로 이동해요</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-cat="all" type="button">전체 (22)</button>
+        <button class="filter-btn" data-cat="bracelet" type="button">원석 팔찌 (16)</button>
+        <button class="filter-btn" data-cat="necklace" type="button">목걸이 (3)</button>
+        <button class="filter-btn" data-cat="keyring" type="button">키링 (3)</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Riye 채널 모아보기</h2>
+      </div>
+      <div class="channels">
+        <a class="channel-link" href="https://smartstore.naver.com/kiki_tarot_shop" target="_blank" rel="noopener">
+          <div class="channel-left">
+            <span class="channel-dot">🛒</span>
+            <div>
+              <div class="channel-name">네이버 스마트스토어</div>
+              <div class="channel-sub">전체 상품 보기 · 바로 구매</div>
+            </div>
+          </div>
+          <span class="channel-arrow">열기 →</span>
+        </a>
+
+        <a class="channel-link" href="https://www.instagram.com/riye.spell/" target="_blank" rel="noopener">
+          <div class="channel-left">
+            <span class="channel-dot">🦋</span>
+            <div>
+              <div class="channel-name">인스타그램 @riye.spell</div>
+              <div class="channel-sub">신상 소식 · 1:1 사주 맞춤 문의</div>
+            </div>
+          </div>
+          <span class="channel-arrow">열기 →</span>
+        </a>
+
+        <a class="channel-link" href="https://www.threads.com/@riye_0_0" target="_blank" rel="noopener">
+          <div class="channel-left">
+            <span class="channel-dot">💬</span>
+            <div>
+              <div class="channel-name">스레드 @riye_0_0</div>
+              <div class="channel-sub">작업실 일상 · 소통</div>
+            </div>
+          </div>
+          <span class="channel-arrow">열기 →</span>
+        </a>
+
+        <a class="channel-link" href="https://blog.naver.com/ne_____0" target="_blank" rel="noopener">
+          <div class="channel-left">
+            <span class="channel-dot">📝</span>
+            <div>
+              <div class="channel-name">네이버 블로그</div>
+              <div class="channel-sub">원석 이야기 · 착용 후기</div>
+            </div>
+          </div>
+          <span class="channel-arrow">열기 →</span>
+        </a>
+
+        <a class="channel-link" href="https://m.bunjang.co.kr/shops/83867299/products" target="_blank" rel="noopener">
+          <div class="channel-left">
+            <span class="channel-dot">⚡</span>
+            <div>
+              <div class="channel-name">번개장터 Riye샵</div>
+              <div class="channel-sub">빠른 번개톡 문의</div>
+            </div>
+          </div>
+          <span class="channel-arrow">열기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© Riye · Handmade Gemstone &amp; Five-Elements Jewelry</div>
+      <a class="footer-link" href="https://www.instagram.com/riye.spell/" target="_blank" rel="noopener">💌 인스타 @riye.spell DM 문의</a>
+    </footer>
+  </main>
+
+  <script>
+    const products = [
+      { id: "13930129603", name: "신백옥 자수정 하트 원석팔찌", price: "18,000원", cat: "bracelet", badge: "NEW" },
+      { id: "13927741143", name: "금붕어 액막이 키링", price: "11,000원", cat: "keyring", badge: "액막이" },
+      { id: "13927724082", name: "아게이트 원석팔찌", price: "11,000원", cat: "bracelet", badge: "NEW" },
+      { id: "13927718943", name: "백수정 레드비즈포인트 팔찌", price: "11,000원", cat: "bracelet", badge: "NEW" },
+      { id: "13927715304", name: "핑크캣츠아이 원석팔찌", price: "18,000원", cat: "bracelet", badge: "NEW" },
+      { id: "13927642249", name: "언발란스 블루 네잎클로버 드롭 목걸이", price: "20,000원", cat: "necklace", badge: "NEW" },
+      { id: "13927597382", name: "크리스마스 트리 비즈 키링", price: "7,900원", cat: "keyring", badge: "시즌" },
+      { id: "13842350197", name: "블루레이스 아게이트 달 참 팔찌 6mm", price: "11,000원", cat: "bracelet", badge: "" },
+      { id: "13842346842", name: "로즈쿼츠 하트 참 팔찌 6mm", price: "11,000원", cat: "bracelet", badge: "" },
+      { id: "13827305685", name: "옐로우 앰버 달 펜던트 원석 팔찌", price: "11,000원", cat: "bracelet", badge: "재물운" },
+      { id: "13827296360", name: "블루 원석 비행기 펜던트 팔찌", price: "11,000원", cat: "bracelet", badge: "여행·행운" },
+      { id: "13827251788", name: "호안석 물고기 펜던트 레이어드 팔찌 2종", price: "18,000원", cat: "bracelet", badge: "재물운" },
+      { id: "13827245431", name: "원석 메탈볼 레이어드 팔찌 2종 세트", price: "15,000원", cat: "bracelet", badge: "" },
+      { id: "13827237515", name: "오션 재스퍼 편자 & 물고기 레이어드", price: "18,000원", cat: "bracelet", badge: "" },
+      { id: "13716046336", name: "블랙 가죽줄 레이어드 목걸이", price: "9,900원", cat: "necklace", badge: "" },
+      { id: "13693393908", name: "오행팔찌 & 나비 참 포인트팔찌", price: "30,000원", cat: "bracelet", badge: "시그니처" },
+      { id: "13689235633", name: "금채옥 펜던트 목걸이", price: "13,900원", cat: "necklace", badge: "목기운" },
+      { id: "13688732368", name: "해파리풍경 액막이 키링", price: "7,900원", cat: "keyring", badge: "액막이" },
+      { id: "13687182421", name: "금채옥 오행팔찌", price: "30,000원", cat: "bracelet", badge: "시그니처" },
+      { id: "13684342356", name: "담수진주 레이어드팔찌", price: "10,900원", cat: "bracelet", badge: "" },
+      { id: "13684264354", name: "아벤츄린칩 원석팔찌", price: "6,900원", cat: "bracelet", badge: "목기운" },
+      { id: "13683699089", name: "원석 비즈 레이어드팔찌", price: "28,000원", cat: "bracelet", badge: "" }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    products.forEach((p) => {
+      const a = document.createElement("a");
+      a.className = "product-card";
+      a.dataset.cat = p.cat;
+      a.href = `https://smartstore.naver.com/kiki_tarot_shop/products/${p.id}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `
+        <div class="product-thumb">
+          <img src="assets/catalog/${p.id}.jpg" alt="${p.name}" loading="lazy" />
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+        </div>
+        <div class="product-body">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">${p.price}</div>
+        </div>
+      `;
+      grid.appendChild(a);
+    });
+
+    const ohengInfo = {
+      fire: "<strong>화(火) · 자수정 / 레드 포인트</strong> — 따뜻한 열정과 추진력, 마음을 밝혀 주는 기운이 필요할 때 추천해요.",
+      metal: "<strong>금(金) · 신백옥 / 실버</strong> — 마음을 맑게 정리하고 단단한 결단력과 보호의 기운을 채워 줘요.",
+      wood: "<strong>목(木) · 금채옥 / 아벤츄린</strong> — 새로운 시작과 성장, 싱그러운 행운의 흐름을 열고 싶을 때 좋아요.",
+      water: "<strong>수(水) · 블루레이스 / 블랙</strong> — 차분한 지혜와 깊은 평온함, 액운을 막아 주는 안정감이 필요할 때예요.",
+      earth: "<strong>토(土) · 옐로우 앰버 / 호안석</strong> — 흔들리지 않는 중심과 재물운·신뢰의 기운을 탄탄히 잡아 줘요."
+    };
+
+    document.querySelectorAll(".oheng-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".oheng-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("ohengDetail").innerHTML = ohengInfo[btn.dataset.el];
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".product-card").forEach((card) => {
+          card.style.display = cat === "all" || card.dataset.cat === cat ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
