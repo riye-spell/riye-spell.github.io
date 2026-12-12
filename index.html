@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Riye" />
   <meta property="og:title" content="Riye · A SPELL FOR YOU — 사주 맞춤 오행팔찌 &amp; 핸드메이드 주얼리" />
-  <meta property="og:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링까지 28종을 만나보세요." />
+  <meta property="og:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링까지 29종을 만나보세요." />
   <meta property="og:url" content="https://riye-spell.github.io/" />
   <meta property="og:image" content="https://riye-spell.github.io/assets/logo.jpg" />
   <meta property="og:image:width" content="900" />
@@ -27,7 +27,7 @@
   <!-- Twitter / 스레드 카드 -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Riye · A SPELL FOR YOU — 사주 맞춤 오행팔찌 &amp; 핸드메이드 주얼리" />
-  <meta name="twitter:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링까지 28종." />
+  <meta name="twitter:description" content="당신의 일상에 작은 행운을 엮는 핸드메이드 원석 악세사리 샵. 사주 맞춤 1:1 오행팔찌, 천연 원석 주얼리, 액막이 비즈 키링까지 29종." />
   <meta name="twitter:image" content="https://riye-spell.github.io/assets/logo.jpg" />
 
   <link rel="icon" href="assets/logo.jpg" />
@@ -399,6 +399,16 @@
       overflow: hidden;
     }
 
+    .product-desc {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     .product-price {
       margin-top: auto;
       padding-top: 6px;
@@ -542,15 +552,15 @@
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">전체 컬렉션 (28)</h2>
+        <h2 class="section-title">전체 컬렉션 (29)</h2>
         <span class="section-note">누르면 상품 페이지로 이동해요</span>
       </div>
       <div class="filter-row">
-        <button class="filter-btn active" data-cat="all" type="button">전체 (28)</button>
+        <button class="filter-btn active" data-cat="all" type="button">전체 (29)</button>
         <button class="filter-btn" data-cat="bracelet" type="button">원석 팔찌 (20)</button>
         <button class="filter-btn" data-cat="necklace" type="button">목걸이 (3)</button>
         <button class="filter-btn" data-cat="set" type="button">세트 (2)</button>
-        <button class="filter-btn" data-cat="keyring" type="button">키링 (3)</button>
+        <button class="filter-btn" data-cat="keyring" type="button">키링 (4)</button>
       </div>
       <div class="grid" id="productGrid"></div>
     </section>
@@ -625,6 +635,7 @@
 
   <script>
     const products = [
+      { id: "459774201", name: "천사 날개 기타 높은음자리표 3단 음악 키링", price: "15,000원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459774201", desc: "맑게 울리는 실버 체인·기타·천사 날개 참의 금(金) 기운과, 블랙 오닉스·오로라 크리스탈의 수(水) 기운. 금이 물을 맑게 살려주는 금생수 조화로 연주하는 분들의 매일 곁에." },
       { id: "459430965", name: "[1점 한정] 말라카이트 딥에메랄드 골드 파이프 원석팔찌", price: "18,000원", cat: "bracelet", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459430965" },
       { id: "459372310", name: "[1점 한정] 뛰는 토끼 목걸이 네잎클로버 블랙화이트 팔찌 세트", price: "31,000원", cat: "set", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372310" },
       { id: "459372009", name: "[1점 한정] 요정 살구 쌀알비즈 목걸이 레이어드 팔찌 세트", price: "29,000원", cat: "set", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372009" },
@@ -670,6 +681,7 @@
         </div>
         <div class="product-body">
           <div class="product-name">${p.name}</div>
+          ${p.desc ? `<div class="product-desc">${p.desc}</div>` : ""}
           <div class="product-price">${p.price}</div>
           ${p.shop ? `<div class="product-shop">${p.shop}</div>` : ""}
         </div>
