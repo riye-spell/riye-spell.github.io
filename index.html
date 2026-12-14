@@ -633,6 +633,7 @@
     </footer>
   </main>
 
+  <script src="assets/catalog/460646819.js"></script>
   <script>
     const products = [
       { id: "460646819", name: "적호안석 샴페인 크리스탈 원석 팔찌", price: "15,900원", cat: "bracelet", el: ["fire", "earth"], badge: "NEW", shop: "번개장터", link: "https://m.bunjang.co.kr/products/460646819", desc: "붉은 적호안석(레드 타이거아이) 원석과 샴페인 골드 주판알 크리스탈을 번갈아 엮은 팔찌. 호안석의 토(土) 기운과 붉은빛 화(火) 기운이 만나 활력과 열정, 흔들리지 않는 중심과 재물운을 함께 담았습니다." },
@@ -687,7 +688,7 @@
       a.rel = "noopener";
       a.innerHTML = `
         <div class="product-thumb">
-          <img src="assets/catalog/${p.id}.jpg" alt="${p.name}" loading="lazy" />
+          <img src="${(window.RIYE_THUMBS && window.RIYE_THUMBS[p.id]) || p.img || `assets/catalog/${p.id}.jpg`}" alt="${p.name}" loading="lazy" />
           ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
         </div>
         <div class="product-body">
