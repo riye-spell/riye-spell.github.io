@@ -423,6 +423,154 @@
       letter-spacing: 0.02em;
     }
 
+    /* Element tags on cards */
+    .product-els {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .el-tag {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 47, 42, 0.18);
+      background: var(--bg-oat);
+      color: var(--muted);
+    }
+
+    .el-tag.el-fire { color: #B6502F; border-color: rgba(182, 80, 47, 0.32); background: rgba(216, 114, 74, 0.12); }
+    .el-tag.el-metal { color: #6A6578; border-color: rgba(106, 101, 120, 0.32); background: rgba(140, 134, 156, 0.13); }
+    .el-tag.el-wood { color: #45774E; border-color: rgba(69, 119, 78, 0.32); background: rgba(95, 145, 105, 0.13); }
+    .el-tag.el-water { color: #33628C; border-color: rgba(51, 98, 140, 0.32); background: rgba(84, 133, 178, 0.13); }
+    .el-tag.el-earth { color: #96702B; border-color: rgba(150, 112, 43, 0.32); background: rgba(186, 148, 74, 0.14); }
+
+    @media (prefers-color-scheme: dark) {
+      .el-tag.el-fire { color: #F0A184; }
+      .el-tag.el-metal { color: #C6C1D4; }
+      .el-tag.el-wood { color: #9ACBA4; }
+      .el-tag.el-water { color: #9BC4E8; }
+      .el-tag.el-earth { color: #E2C182; }
+    }
+
+    /* Collection count + element filter state */
+    #collection {
+      scroll-margin-top: 14px;
+    }
+
+    .count-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 26px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      color: var(--lavender-deep);
+      font-family: "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .filter-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .product-card[hidden] {
+      display: none !important;
+    }
+
+    .el-filter {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 11px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      font-size: 12.5px;
+    }
+
+    .el-filter[hidden] {
+      display: none;
+    }
+
+    .el-filter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lavender);
+      flex: 0 0 auto;
+    }
+
+    .el-filter-label {
+      font-weight: 700;
+      color: var(--lavender-deep);
+    }
+
+    .el-filter-count {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .el-filter-reset {
+      margin-left: auto;
+      border: 1px solid var(--lavender-border);
+      background: var(--card);
+      color: var(--lavender-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .oheng-detail-note {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .oheng-detail-note strong {
+      color: var(--lavender-deep);
+    }
+
+    .grid-empty {
+      margin-top: 14px;
+      padding: 22px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .grid-empty[hidden] {
+      display: none;
+    }
+
+    .grid-empty-reset {
+      margin-left: 4px;
+      border: 1px solid var(--lavender-border);
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     /* Channels */
     .channels {
       display: grid;
@@ -534,35 +682,44 @@
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">내게 필요한 오행 기운 찾기</h2>
-        <span class="section-note">눌러서 원석 확인</span>
+        <span class="section-note">누르면 아래 컬렉션도 함께 바뀌어요</span>
       </div>
       <div class="oheng-box">
-        <div class="oheng-tabs" role="tablist">
-          <button class="oheng-tab active" data-el="fire" type="button">화(火)</button>
-          <button class="oheng-tab" data-el="metal" type="button">금(金)</button>
-          <button class="oheng-tab" data-el="wood" type="button">목(木)</button>
-          <button class="oheng-tab" data-el="water" type="button">수(水)</button>
-          <button class="oheng-tab" data-el="earth" type="button">토(土)</button>
+        <div class="oheng-tabs" role="group" aria-label="오행 기운 선택">
+          <button class="oheng-tab" data-el="fire" type="button" aria-pressed="false" aria-controls="productGrid">화(火)</button>
+          <button class="oheng-tab" data-el="metal" type="button" aria-pressed="false" aria-controls="productGrid">금(金)</button>
+          <button class="oheng-tab" data-el="wood" type="button" aria-pressed="false" aria-controls="productGrid">목(木)</button>
+          <button class="oheng-tab" data-el="water" type="button" aria-pressed="false" aria-controls="productGrid">수(水)</button>
+          <button class="oheng-tab" data-el="earth" type="button" aria-pressed="false" aria-controls="productGrid">토(土)</button>
         </div>
         <div class="oheng-detail" id="ohengDetail">
-          <strong>화(火) · 자수정 / 레드 포인트</strong> — 따뜻한 열정과 추진력, 마음을 밝혀 주는 기운이 필요할 때 추천해요.
+          필요한 기운을 눌러 보세요 — 아래 컬렉션에서 그 기운을 담은 원석만 모아 보여드려요.
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="collection">
       <div class="section-head">
-        <h2 class="section-title">전체 컬렉션 (40)</h2>
+        <h2 class="section-title">전체 컬렉션 <span class="count-pill" id="collectionCount">40</span></h2>
         <span class="section-note">누르면 상품 페이지로 이동해요</span>
       </div>
+
+      <div class="el-filter" id="elFilterBar" hidden>
+        <span class="el-filter-dot" id="elFilterDot" aria-hidden="true"></span>
+        <span class="el-filter-label" id="elFilterLabel">화(火) 기운</span>
+        <span class="el-filter-count" id="elFilterCount">0종</span>
+        <button class="el-filter-reset" id="elFilterReset" type="button">전체 보기 ✕</button>
+      </div>
+
       <div class="filter-row">
-        <button class="filter-btn active" data-cat="all" type="button">전체 (40)</button>
-        <button class="filter-btn" data-cat="bracelet" type="button">원석 팔찌 (23)</button>
-        <button class="filter-btn" data-cat="necklace" type="button">목걸이 (4)</button>
-        <button class="filter-btn" data-cat="set" type="button">세트 (2)</button>
-        <button class="filter-btn" data-cat="keyring" type="button">키링 (11)</button>
+        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (40)</button>
+        <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (23)</button>
+        <button class="filter-btn" data-cat="necklace" data-label="목걸이" type="button">목걸이 (4)</button>
+        <button class="filter-btn" data-cat="set" data-label="세트" type="button">세트 (2)</button>
+        <button class="filter-btn" data-cat="keyring" data-label="키링" type="button">키링 (11)</button>
       </div>
       <div class="grid" id="productGrid"></div>
+      <p class="grid-empty" id="gridEmpty" hidden>이 조합에 맞는 상품이 아직 없어요. <button class="grid-empty-reset" id="gridEmptyReset" type="button">전체 보기</button></p>
     </section>
 
     <section class="section">
@@ -637,52 +794,62 @@
   <script>
     const products = [
       { id: "460646819", name: "적호안석 샴페인 크리스탈 원석 팔찌", price: "15,900원", cat: "bracelet", el: ["fire", "earth"], badge: "NEW", shop: "번개장터", link: "https://m.bunjang.co.kr/products/460646819", desc: "붉은 적호안석(레드 타이거아이) 원석과 샴페인 골드 주판알 크리스탈을 번갈아 엮은 팔찌. 호안석의 토(土) 기운과 붉은빛 화(火) 기운이 만나 활력과 열정, 흔들리지 않는 중심과 재물운을 함께 담았습니다." },
-      { id: "460434683", name: "해파리 풍경 원석 키링 5컬러 인테리어 소품", price: "13,900원", cat: "keyring", badge: "NEW", shop: "번개장터", link: "https://m.bunjang.co.kr/products/460434683", desc: "해파리 캡 속 원석 색에 따라 기운이 달라지는 풍경 키링. 퍼플 자수정의 화(火), 클리어 백수정의 금(金), 스카이블루의 수(水), 코랄피치의 화(火), 옐로우 시트린의 토(土) 기운을 담아 창가에 걸어 두면 바람이 지날 때마다 꽃·나뭇잎 참과 풍경 태그가 잔잔하게 흔들립니다." },
-      { id: "459783809", name: "[1점 한정] 민트 카이아나이트 담수진주 목걸이", price: "18,000원", cat: "necklace", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459783809", desc: "맑은 민트 카이아나이트의 목(木) 기운과 담수진주·골드 볼의 단아한 금(金) 기운. 자라나는 기운을 곧게 잡아 주는 조합으로 목선에 맑은 공기를 더합니다." },
-      { id: "459792460", name: "[1점 한정] 민트 플로라이트 달 참 팔찌", price: "18,000원", cat: "bracelet", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459792460", desc: "초록 플로라이트의 성장·회복의 목(木) 기운과 실버 초승달 참의 금(金) 기운. 햇빛에 물방울처럼 맑게 빛나는 4mm 원석 팔찌." },
-      { id: "459792804", name: "[1점 한정] 백수정 옴자 만트라 팔찌", price: "18,000원", cat: "bracelet", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459792804", desc: "투명 백수정의 맑고 단단한 정화의 금(金) 기운과 각인 만트라 비즈 3점의 수호. 손목에 닿을 때마다 마음을 한 번 정리해 주는 팔찌." },
-      { id: "459784487", name: "[1점 한정] 마이크 비행기 8분음표 음악 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459784487", desc: "실버 마이크·비행기·8분음표 참의 금(金) 기운과 블랙 오닉스·아이스블루의 수(水) 기운. 금생수 조화로 무대를 꿈꾸는 음악인의 매일 곁에." },
-      { id: "459785067", name: "[1점 한정] 별 일렉기타 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459785067", desc: "실버 별·일렉기타·높은음자리표 참의 금(金) 기운과 오닉스·투명 크리스탈의 수(水) 기운. 기타 케이스와 연습실 가방에 어울리는 연주자 키링." },
-      { id: "459793400", name: "[1점 한정] 색소폰 함사손 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459793400", desc: "실버 색소폰·함사손·높은음자리표의 금(金) 기운과 앰버 옐로우의 토(土) 기운. 재즈와 관악기를 사랑하는 분을 위한 수호의 키링." },
-      { id: "459793849", name: "[1점 한정] 오각별 일렉기타 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459793849", desc: "로즈쿼츠·라벤더의 열정 화(火) 기운과 투명 크리스탈·실버 오각별의 금(金) 기운. 몽환적인 락·인디 감성의 음악 키링." },
-      { id: "459794657", name: "[1점 한정] 도마뱀 롱소드 다크 판타지 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459794657", desc: "실버 롱소드의 결단의 금(金) 기운과 블랙 오닉스의 보호 수(水) 기운. 도마뱀이 소드를 감고 오르는 다크 판타지 키링." },
-      { id: "459795358", name: "[1점 한정] 별 요정 용비늘 단검 판타지 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459795358", desc: "실버 더블체인·용비늘 단검의 금(金) 기운과 파스텔 블루의 청량한 수(水) 기운. 금생수 조화의 가볍고 몽환적인 판타지 키링." },
-      { id: "459774201", name: "천사 날개 기타 높은음자리표 3단 음악 키링", price: "13,900원", cat: "keyring", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459774201", desc: "맑게 울리는 실버 체인·기타·천사 날개 참의 금(金) 기운과, 블랙 오닉스·오로라 크리스탈의 수(水) 기운. 금이 물을 맑게 살려주는 금생수 조화로 연주하는 분들의 매일 곁에." },
-      { id: "459430965", name: "[1점 한정] 말라카이트 딥에메랄드 골드 파이프 원석팔찌", price: "18,000원", cat: "bracelet", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459430965" },
-      { id: "459372310", name: "[1점 한정] 뛰는 토끼 목걸이 네잎클로버 블랙화이트 팔찌 세트", price: "31,000원", cat: "set", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372310" },
-      { id: "459372009", name: "[1점 한정] 요정 살구 쌀알비즈 목걸이 레이어드 팔찌 세트", price: "29,000원", cat: "set", badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372009" },
-      { id: "13931885604", name: "천연 페리도트 실버 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", badge: "NEW" },
-      { id: "13931872814", name: "파스텔 핑크·피치 컷팅 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", badge: "2점한정" },
-      { id: "13931613387", name: "1점 한정 파스텔 칩 원석팔찌 3종", price: "18,000원", cat: "bracelet", badge: "1점한정" },
-      { id: "13930129603", name: "신백옥 자수정 하트 원석팔찌", price: "18,000원", cat: "bracelet", badge: "NEW" },
-      { id: "13927741143", name: "금붕어 액막이 키링", price: "11,000원", cat: "keyring", badge: "액막이" },
-      { id: "13927724082", name: "아게이트 원석팔찌", price: "11,000원", cat: "bracelet", badge: "NEW" },
-      { id: "13927718943", name: "백수정 레드비즈포인트 팔찌", price: "11,000원", cat: "bracelet", badge: "NEW" },
-      { id: "13927715304", name: "핑크캣츠아이 원석팔찌", price: "18,000원", cat: "bracelet", badge: "NEW" },
-      { id: "13927642249", name: "언발란스 블루 네잎클로버 드롭 목걸이", price: "20,000원", cat: "necklace", badge: "NEW" },
-      { id: "13927597382", name: "크리스마스 트리 비즈 키링", price: "7,900원", cat: "keyring", badge: "시즌" },
-      { id: "13842350197", name: "블루레이스 아게이트 달 참 팔찌 6mm", price: "11,000원", cat: "bracelet", badge: "" },
-      { id: "13842346842", name: "로즈쿼츠 하트 참 팔찌 6mm", price: "11,000원", cat: "bracelet", badge: "" },
-      { id: "13827305685", name: "옐로우 앰버 달 펜던트 원석 팔찌", price: "11,000원", cat: "bracelet", badge: "재물운" },
-      { id: "13827296360", name: "블루 원석 비행기 펜던트 팔찌", price: "11,000원", cat: "bracelet", badge: "여행·행운" },
-      { id: "13827251788", name: "호안석 물고기 펜던트 레이어드 팔찌 2종", price: "18,000원", cat: "bracelet", badge: "재물운" },
-      { id: "13827245431", name: "원석 메탈볼 레이어드 팔찌 2종 세트", price: "15,000원", cat: "bracelet", badge: "" },
-      { id: "13827237515", name: "오션 재스퍼 편자 & 물고기 레이어드", price: "18,000원", cat: "bracelet", badge: "" },
-      { id: "13716046336", name: "블랙 가죽줄 레이어드 목걸이", price: "9,900원", cat: "necklace", badge: "" },
-      { id: "13693393908", name: "오행팔찌 & 나비 참 포인트팔찌", price: "30,000원", cat: "bracelet", badge: "시그니처" },
-      { id: "13689235633", name: "금채옥 펜던트 목걸이", price: "13,900원", cat: "necklace", badge: "목기운" },
-      { id: "13688732368", name: "해파리풍경 액막이 키링", price: "7,900원", cat: "keyring", badge: "액막이" },
-      { id: "13687182421", name: "금채옥 오행팔찌", price: "30,000원", cat: "bracelet", badge: "시그니처" },
-      { id: "13684342356", name: "담수진주 레이어드팔찌", price: "10,900원", cat: "bracelet", badge: "" },
-      { id: "13684264354", name: "아벤츄린칩 원석팔찌", price: "6,900원", cat: "bracelet", badge: "목기운" },
-      { id: "13683699089", name: "원석 비즈 레이어드팔찌", price: "28,000원", cat: "bracelet", badge: "" }
+      { id: "460434683", name: "해파리 풍경 원석 키링 5컬러 인테리어 소품", price: "13,900원", cat: "keyring", el: ["fire", "metal", "water", "earth"], badge: "NEW", shop: "번개장터", link: "https://m.bunjang.co.kr/products/460434683", desc: "해파리 캡 속 원석 색에 따라 기운이 달라지는 풍경 키링. 퍼플 자수정의 화(火), 클리어 백수정의 금(金), 스카이블루의 수(水), 코랄피치의 화(火), 옐로우 시트린의 토(土) 기운을 담아 창가에 걸어 두면 바람이 지날 때마다 꽃·나뭇잎 참과 풍경 태그가 잔잔하게 흔들립니다." },
+      { id: "459783809", name: "[1점 한정] 민트 카이아나이트 담수진주 목걸이", price: "18,000원", cat: "necklace", el: ["wood", "metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459783809", desc: "맑은 민트 카이아나이트의 목(木) 기운과 담수진주·골드 볼의 단아한 금(金) 기운. 자라나는 기운을 곧게 잡아 주는 조합으로 목선에 맑은 공기를 더합니다." },
+      { id: "459792460", name: "[1점 한정] 민트 플로라이트 달 참 팔찌", price: "18,000원", cat: "bracelet", el: ["wood", "metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459792460", desc: "초록 플로라이트의 성장·회복의 목(木) 기운과 실버 초승달 참의 금(金) 기운. 햇빛에 물방울처럼 맑게 빛나는 4mm 원석 팔찌." },
+      { id: "459792804", name: "[1점 한정] 백수정 옴자 만트라 팔찌", price: "18,000원", cat: "bracelet", el: ["metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459792804", desc: "투명 백수정의 맑고 단단한 정화의 금(金) 기운과 각인 만트라 비즈 3점의 수호. 손목에 닿을 때마다 마음을 한 번 정리해 주는 팔찌." },
+      { id: "459784487", name: "[1점 한정] 마이크 비행기 8분음표 음악 키링", price: "13,900원", cat: "keyring", el: ["metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459784487", desc: "실버 마이크·비행기·8분음표 참의 금(金) 기운과 블랙 오닉스·아이스블루의 수(水) 기운. 금생수 조화로 무대를 꿈꾸는 음악인의 매일 곁에." },
+      { id: "459785067", name: "[1점 한정] 별 일렉기타 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", el: ["metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459785067", desc: "실버 별·일렉기타·높은음자리표 참의 금(金) 기운과 오닉스·투명 크리스탈의 수(水) 기운. 기타 케이스와 연습실 가방에 어울리는 연주자 키링." },
+      { id: "459793400", name: "[1점 한정] 색소폰 함사손 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", el: ["metal", "earth"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459793400", desc: "실버 색소폰·함사손·높은음자리표의 금(金) 기운과 앰버 옐로우의 토(土) 기운. 재즈와 관악기를 사랑하는 분을 위한 수호의 키링." },
+      { id: "459793849", name: "[1점 한정] 오각별 일렉기타 높은음자리표 음악 키링", price: "13,900원", cat: "keyring", el: ["fire", "metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459793849", desc: "로즈쿼츠·라벤더의 열정 화(火) 기운과 투명 크리스탈·실버 오각별의 금(金) 기운. 몽환적인 락·인디 감성의 음악 키링." },
+      { id: "459794657", name: "[1점 한정] 도마뱀 롱소드 다크 판타지 키링", price: "13,900원", cat: "keyring", el: ["metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459794657", desc: "실버 롱소드의 결단의 금(金) 기운과 블랙 오닉스의 보호 수(水) 기운. 도마뱀이 소드를 감고 오르는 다크 판타지 키링." },
+      { id: "459795358", name: "[1점 한정] 별 요정 용비늘 단검 판타지 키링", price: "13,900원", cat: "keyring", el: ["metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459795358", desc: "실버 더블체인·용비늘 단검의 금(金) 기운과 파스텔 블루의 청량한 수(水) 기운. 금생수 조화의 가볍고 몽환적인 판타지 키링." },
+      { id: "459774201", name: "천사 날개 기타 높은음자리표 3단 음악 키링", price: "13,900원", cat: "keyring", el: ["metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459774201", desc: "맑게 울리는 실버 체인·기타·천사 날개 참의 금(金) 기운과, 블랙 오닉스·오로라 크리스탈의 수(水) 기운. 금이 물을 맑게 살려주는 금생수 조화로 연주하는 분들의 매일 곁에." },
+      { id: "459430965", name: "[1점 한정] 말라카이트 딥에메랄드 골드 파이프 원석팔찌", price: "18,000원", cat: "bracelet", el: ["wood", "metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459430965" },
+      { id: "459372310", name: "[1점 한정] 뛰는 토끼 목걸이 네잎클로버 블랙화이트 팔찌 세트", price: "31,000원", cat: "set", el: ["wood", "metal", "water"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372310" },
+      { id: "459372009", name: "[1점 한정] 요정 살구 쌀알비즈 목걸이 레이어드 팔찌 세트", price: "29,000원", cat: "set", el: ["fire", "metal"], badge: "1점한정", shop: "번개장터", link: "https://m.bunjang.co.kr/products/459372009" },
+      { id: "13931885604", name: "천연 페리도트 실버 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", el: ["wood", "metal"], badge: "NEW" },
+      { id: "13931872814", name: "파스텔 핑크·피치 컷팅 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", el: ["fire"], badge: "2점한정" },
+      { id: "13931613387", name: "1점 한정 파스텔 칩 원석팔찌 3종", price: "18,000원", cat: "bracelet", el: ["fire", "wood", "earth"], badge: "1점한정" },
+      { id: "13930129603", name: "신백옥 자수정 하트 원석팔찌", price: "18,000원", cat: "bracelet", el: ["metal", "fire"], badge: "NEW" },
+      { id: "13927741143", name: "금붕어 액막이 키링", price: "11,000원", cat: "keyring", el: ["fire", "metal"], badge: "액막이" },
+      { id: "13927724082", name: "아게이트 원석팔찌", price: "11,000원", cat: "bracelet", el: ["earth"], badge: "NEW" },
+      { id: "13927718943", name: "백수정 레드비즈포인트 팔찌", price: "11,000원", cat: "bracelet", el: ["metal", "fire"], badge: "NEW" },
+      { id: "13927715304", name: "핑크캣츠아이 원석팔찌", price: "18,000원", cat: "bracelet", el: ["fire"], badge: "NEW" },
+      { id: "13927642249", name: "언발란스 블루 네잎클로버 드롭 목걸이", price: "20,000원", cat: "necklace", el: ["water", "wood"], badge: "NEW" },
+      { id: "13927597382", name: "크리스마스 트리 비즈 키링", price: "7,900원", cat: "keyring", el: ["wood", "fire"], badge: "시즌" },
+      { id: "13842350197", name: "블루레이스 아게이트 달 참 팔찌 6mm", price: "11,000원", cat: "bracelet", el: ["water"], badge: "" },
+      { id: "13842346842", name: "로즈쿼츠 하트 참 팔찌 6mm", price: "11,000원", cat: "bracelet", el: ["fire"], badge: "" },
+      { id: "13827305685", name: "옐로우 앰버 달 펜던트 원석 팔찌", price: "11,000원", cat: "bracelet", el: ["earth"], badge: "재물운" },
+      { id: "13827296360", name: "블루 원석 비행기 펜던트 팔찌", price: "11,000원", cat: "bracelet", el: ["water"], badge: "여행·행운" },
+      { id: "13827251788", name: "호안석 물고기 펜던트 레이어드 팔찌 2종", price: "18,000원", cat: "bracelet", el: ["earth"], badge: "재물운" },
+      { id: "13827245431", name: "원석 메탈볼 레이어드 팔찌 2종 세트", price: "15,000원", cat: "bracelet", el: ["metal"], badge: "" },
+      { id: "13827237515", name: "오션 재스퍼 편자 & 물고기 레이어드", price: "18,000원", cat: "bracelet", el: ["water", "metal"], badge: "" },
+      { id: "13716046336", name: "블랙 가죽줄 레이어드 목걸이", price: "9,900원", cat: "necklace", el: ["water"], badge: "" },
+      { id: "13693393908", name: "오행팔찌 & 나비 참 포인트팔찌", price: "30,000원", cat: "bracelet", el: ["fire", "metal", "wood", "water", "earth"], badge: "시그니처" },
+      { id: "13689235633", name: "금채옥 펜던트 목걸이", price: "13,900원", cat: "necklace", el: ["wood"], badge: "목기운" },
+      { id: "13688732368", name: "해파리풍경 액막이 키링", price: "7,900원", cat: "keyring", el: ["water", "metal"], badge: "액막이" },
+      { id: "13687182421", name: "금채옥 오행팔찌", price: "30,000원", cat: "bracelet", el: ["fire", "metal", "wood", "water", "earth"], badge: "시그니처" },
+      { id: "13684342356", name: "담수진주 레이어드팔찌", price: "10,900원", cat: "bracelet", el: ["metal"], badge: "" },
+      { id: "13684264354", name: "아벤츄린칩 원석팔찌", price: "6,900원", cat: "bracelet", el: ["wood"], badge: "목기운" },
+      { id: "13683699089", name: "원석 비즈 레이어드팔찌", price: "28,000원", cat: "bracelet", el: ["fire", "metal", "wood", "water", "earth"], badge: "" }
     ];
+
+    const ELEMENT_LABELS = { fire: "화(火)", metal: "금(金)", wood: "목(木)", water: "수(水)", earth: "토(土)" };
+    const ELEMENT_CHARS = { fire: "火", metal: "金", wood: "木", water: "水", earth: "土" };
+    const CAT_LABELS = { all: "전체", bracelet: "원석 팔찌", necklace: "목걸이", set: "세트", keyring: "키링" };
+    const OHENG_GUIDE = "필요한 기운을 눌러 보세요 — 아래 컬렉션에서 그 기운을 담은 원석만 모아 보여드려요.";
 
     const grid = document.getElementById("productGrid");
     products.forEach((p) => {
+      const els = p.el || [];
+      const elTags = els
+        .map((e) => `<span class="el-tag el-${e}" title="${ELEMENT_LABELS[e]} 기운">${ELEMENT_CHARS[e]}</span>`)
+        .join("");
       const a = document.createElement("a");
       a.className = "product-card";
       a.dataset.cat = p.cat;
+      a.dataset.el = els.join(" ");
       a.href = p.link || `https://smartstore.naver.com/kiki_tarot_shop/products/${p.id}`;
       a.target = "_blank";
       a.rel = "noopener";
@@ -694,6 +861,7 @@
         <div class="product-body">
           <div class="product-name">${p.name}</div>
           ${p.desc ? `<div class="product-desc">${p.desc}</div>` : ""}
+          ${elTags ? `<div class="product-els">${elTags}</div>` : ""}
           <div class="product-price">${p.price}</div>
           ${p.shop ? `<div class="product-shop">${p.shop}</div>` : ""}
         </div>
@@ -709,24 +877,108 @@
       earth: "<strong>토(土) · 옐로우 앰버 / 호안석</strong> — 흔들리지 않는 중심과 재물운·신뢰의 기운을 탄탄히 잡아 줘요."
     };
 
-    document.querySelectorAll(".oheng-tab").forEach((btn) => {
+    const elTabs = Array.from(document.querySelectorAll(".oheng-tab"));
+    const catTabs = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = Array.from(document.querySelectorAll(".product-card"));
+    const detail = document.getElementById("ohengDetail");
+    const elBar = document.getElementById("elFilterBar");
+    const elBarLabel = document.getElementById("elFilterLabel");
+    const elBarCount = document.getElementById("elFilterCount");
+    const collectionCount = document.getElementById("collectionCount");
+    const gridEmpty = document.getElementById("gridEmpty");
+    const collection = document.getElementById("collection");
+
+    let activeEl = null;
+    let activeCat = "all";
+
+    function countItems(cat, el) {
+      return products.filter((p) => {
+        const elOk = !el || (p.el || []).indexOf(el) !== -1;
+        const catOk = cat === "all" || p.cat === cat;
+        return elOk && catOk;
+      }).length;
+    }
+
+    function render() {
+      elTabs.forEach((btn) => {
+        const on = btn.dataset.el === activeEl;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      if (activeEl) {
+        const n = countItems("all", activeEl);
+        detail.innerHTML =
+          ohengInfo[activeEl] +
+          `<div class="oheng-detail-note">아래 컬렉션에서 <strong>${n}종</strong>을 모아 봤어요 · 같은 버튼을 한 번 더 누르면 전체로 돌아와요</div>`;
+        elBar.hidden = false;
+        elBarLabel.textContent = ELEMENT_LABELS[activeEl] + " 기운";
+        elBarCount.textContent = n + "종";
+      } else {
+        detail.innerHTML = OHENG_GUIDE;
+        elBar.hidden = true;
+      }
+
+      catTabs.forEach((btn) => {
+        const cat = btn.dataset.cat;
+        const n = countItems(cat, activeEl);
+        btn.textContent = (btn.dataset.label || CAT_LABELS[cat]) + " (" + n + ")";
+        btn.classList.toggle("active", cat === activeCat);
+        btn.disabled = n === 0;
+      });
+
+      let shown = 0;
+      cards.forEach((card) => {
+        const elOk = !activeEl || (card.dataset.el || "").split(" ").indexOf(activeEl) !== -1;
+        const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+        const ok = elOk && catOk;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      collectionCount.textContent = shown;
+      gridEmpty.hidden = shown !== 0;
+    }
+
+    function clearElement() {
+      activeEl = null;
+      render();
+    }
+
+    function clearAll() {
+      activeEl = null;
+      activeCat = "all";
+      render();
+    }
+
+    function revealCollection() {
+      if (!collection) return;
+      const rect = collection.getBoundingClientRect();
+      if (rect.top >= window.innerHeight - 40) {
+        collection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    elTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".oheng-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("ohengDetail").innerHTML = ohengInfo[btn.dataset.el];
+        activeEl = btn.dataset.el === activeEl ? null : btn.dataset.el;
+        if (activeEl && countItems(activeCat, activeEl) === 0) activeCat = "all";
+        render();
+        if (activeEl) revealCollection();
       });
     });
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
+    catTabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const cat = btn.dataset.cat;
-        document.querySelectorAll(".product-card").forEach((card) => {
-          card.style.display = cat === "all" || card.dataset.cat === cat ? "flex" : "none";
-        });
+        if (btn.disabled) return;
+        activeCat = btn.dataset.cat;
+        render();
       });
     });
+
+    document.getElementById("elFilterReset").addEventListener("click", clearElement);
+    document.getElementById("gridEmptyReset").addEventListener("click", clearAll);
+
+    render();
   </script>
 </body>
 </html>
