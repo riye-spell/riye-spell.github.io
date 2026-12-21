@@ -726,9 +726,10 @@
       </div>
 
       <div class="filter-row">
-        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (42)</button>
+        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (43)</button>
         <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (24)</button>
         <button class="filter-btn" data-cat="necklace" data-label="목걸이" type="button">목걸이 (5)</button>
+        <button class="filter-btn" data-cat="earring" data-label="귀걸이" type="button">귀걸이 (1)</button>
         <button class="filter-btn" data-cat="set" data-label="세트" type="button">세트 (2)</button>
         <button class="filter-btn" data-cat="keyring" data-label="키링" type="button">키링 (11)</button>
       </div>
@@ -808,6 +809,7 @@
   <script src="assets/catalog/461797859.js"></script>
   <script>
     const products = [
+      { id: "gold-feather-unbalance-earring", name: "화이트 튜브 골드 깃털 언밸런스 드롭 귀걸이", price: "8,900원", cat: "earring", el: ["metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "화이트 튜브 비즈 3알과 골드 볼 스페이서를 엮어, 한쪽은 긴 골드 체인 드롭으로, 반대쪽은 심플한 숏 드롭으로 마무리한 언밸런스 귀걸이. 움직일 때마다 가볍게 찰랑이는 골드 깃털 참이 여리여리하고 세련된 포인트를 줍니다. 화이트·골드 컬러로 금(金) 기운을 담았습니다." },
       { id: "gold-pendant-chain-necklace", name: "골드 펜던트 데일리 체인 목걸이 (4종 옵션)", price: "10,900원", cat: "necklace", el: ["metal", "wood"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "얇은 골드 커브 체인에 4가지 골드 펜던트(투각 나뭇잎 · 입체 나무 · 투각 하트 · 원형 생명의 나무) 중 취향대로 고를 수 있는 데일리 목걸이. 가볍고 여리여리한 골드 빛감으로 단품으로도, 다른 목걸이와 레이어드해도 잘 어울립니다. 금(金)과 목(木)의 조화로운 기운을 담았습니다." },
       { id: "461797859", name: "올 금의 기운 메모리와이어 팔찌", price: "18,000원", cat: "bracelet", el: ["metal"], badge: "NEW", shop: "번개장터", link: "https://m.bunjang.co.kr/products/461797859", desc: "화이트 터키석과 투명 백수정, 실버 볼 스페이서, Riye 로고 태그를 메모리와이어에 엮은 팔찌. 잠금장치 없이 뱅글처럼 쑥 끼우는 데일리 팔찌로, 모양이 흐트러지지 않고 잘 때도 불편함 없이 하루 종일 편하게 착용할 수 있습니다. 흰색·투명·실버가 모두 금(金)의 기운을 담았습니다." },
       { id: "460646819", name: "적호안석 샴페인 크리스탈 원석 팔찌", price: "15,900원", cat: "bracelet", el: ["fire", "earth"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop/products/13949936193", desc: "붉은 적호안석(레드 타이거아이) 원석과 샴페인 골드 주판알 크리스탈을 번갈아 엮은 팔찌. 호안석의 토(土) 기운과 붉은빛 화(火) 기운이 만나 활력과 열정, 흔들리지 않는 중심과 재물운을 함께 담았습니다." },
@@ -854,7 +856,7 @@
 
     const ELEMENT_LABELS = { fire: "화(火)", metal: "금(金)", wood: "목(木)", water: "수(水)", earth: "토(土)" };
     const ELEMENT_CHARS = { fire: "火", metal: "金", wood: "木", water: "水", earth: "土" };
-    const CAT_LABELS = { all: "전체", bracelet: "원석 팔찌", necklace: "목걸이", set: "세트", keyring: "키링" };
+    const CAT_LABELS = { all: "전체", bracelet: "원석 팔찌", necklace: "목걸이", earring: "귀걸이", set: "세트", keyring: "키링" };
     const OHENG_GUIDE = "필요한 기운을 눌러 보세요 — 아래 컬렉션에서 그 기운을 담은 원석만 모아 보여드려요.";
 
     const grid = document.getElementById("productGrid");
