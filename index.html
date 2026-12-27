@@ -714,7 +714,7 @@
 
     <section class="section" id="collection">
       <div class="section-head">
-        <h2 class="section-title">전체 컬렉션 <span class="count-pill" id="collectionCount">41</span></h2>
+        <h2 class="section-title">전체 컬렉션 <span class="count-pill" id="collectionCount">50</span></h2>
         <span class="section-note">누르면 상품 페이지로 이동해요</span>
       </div>
 
@@ -726,12 +726,12 @@
       </div>
 
       <div class="filter-row">
-        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (44)</button>
-        <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (24)</button>
+        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (50)</button>
+        <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (27)</button>
         <button class="filter-btn" data-cat="necklace" data-label="목걸이" type="button">목걸이 (5)</button>
         <button class="filter-btn" data-cat="earring" data-label="귀걸이" type="button">귀걸이 (2)</button>
         <button class="filter-btn" data-cat="set" data-label="세트" type="button">세트 (2)</button>
-        <button class="filter-btn" data-cat="keyring" data-label="키링" type="button">키링 (11)</button>
+        <button class="filter-btn" data-cat="keyring" data-label="키링" type="button">키링 (14)</button>
       </div>
       <div class="grid" id="productGrid"></div>
       <p class="grid-empty" id="gridEmpty" hidden>이 조합에 맞는 상품이 아직 없어요. <button class="grid-empty-reset" id="gridEmptyReset" type="button">전체 보기</button></p>
@@ -809,6 +809,12 @@
   <script src="assets/catalog/461797859.js"></script>
   <script>
     const products = [
+      { id: "akmagi-pink-bracelet", name: "액막이·소원성취 금채옥 팔찌 — 분홍", price: "18,000원", cat: "bracelet", el: ["fire"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "복숭아빛 금채옥 분홍과 신백옥 오렌지를 번갈아 엮고, 금박 포인트의 옴자·소원성취·옴자 비즈로 마무리한 액막이 팔찌. 따뜻한 복숭아·코랄 컬러로 화(火) 기운을 담아, 요즘 내 흐름이 좀 막힌 느낌일 때 기운 업·좋은 인연 무드로 가볍게 채우기 좋습니다." },
+      { id: "akmagi-yellow-bracelet", name: "액막이·소원성취 금채옥 팔찌 — 노랑", price: "18,000원", cat: "bracelet", el: ["earth"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "노란 금채옥과 투명 호박원석·노란 호박원석을 금박 옴자·소원성취·옴자 비즈와 함께 엮은 액막이 팔찌. 노랑·앰버 컬러로 토(土) 기운을 담아, 든든한 안정과 차곡차곡 모이는 무드로 데일리하게 매치하기 좋습니다." },
+      { id: "akmagi-green-bracelet", name: "액막이·소원성취 금채옥 팔찌 — 그린", price: "18,000원", cat: "bracelet", el: ["wood", "metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "딥그린 금채옥과 신백옥 그린, 맑은 백수정을 금박 옴자·소원성취·옴자 비즈와 함께 엮은 액막이 팔찌. 초록·맑은 흰빛으로 목(木)·금(金) 기운을 담아, 새 시작과 맑게 정리하는 무드로 가볍게 채우기 좋습니다." },
+      { id: "keyring-deer", name: "숲속 사슴 실버 참 키링", price: "11,900원", cat: "keyring", el: ["wood", "metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "숲속 사슴 참과 꽃·포도 참이 달린 실버 참 원석 키링. 포레스트 그린·버터 옐로·크림빛 원석과 진주를 실버 볼 스페이서로 엮어, 초록·실버 컬러로 목(木)·금(金) 기운을 담았습니다. 가방이나 열쇠에 달아 두면 기분 좋은 숲속 무드가 완성돼요." },
+      { id: "keyring-alice", name: "앨리스 달·열쇠 실버 참 키링", price: "11,900원", cat: "keyring", el: ["water", "metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "앨리스 참과 빈티지 열쇠, 초승달 참이 달린 실버 참 원석 키링. 라벤더빛·버터 옐로·딥그린 오로라 원석과 진주를 실버 볼 스페이서로 엮어, 딥그린·실버 컬러로 수(水)·금(金) 기운을 담았습니다. 동화 같은 무드로 가방에 작은 포인트를 주기 좋아요." },
+      { id: "keyring-ballet", name: "발레 토슈즈·강아지 실버 참 키링", price: "11,900원", cat: "keyring", el: ["fire", "metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "러브 하트·강아지 참과 발레 토슈즈 참이 달린 실버 참 원석 키링. 복숭아빛·핑크·크림빛 원석과 진주를 엮어, 복숭아·핑크 컬러와 실버로 화(火)·금(金) 기운을 담았습니다. 발레리나 무드의 사랑스러운 포인트 키링이에요." },
       { id: "silver-ribbon-pearl-drop-earring", name: "화이트 튜브 진주 실버 리본 드롭 귀걸이", price: "8,900원", cat: "earring", el: ["metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "화이트 튜브 비즈와 은은한 진주, 실버 볼 스페이서를 엮고 가느다란 실버 와이어 리본 참으로 마무리한 데일리 드롭 귀걸이. 걸을 때마다 리본이 가볍게 흔들리며 여리여리하고 단정한 포인트를 줍니다. 화이트·실버 컬러로 금(金) 기운을 담았습니다." },
       { id: "gold-feather-unbalance-earring", name: "화이트 튜브 골드 깃털 언밸런스 드롭 귀걸이", price: "8,900원", cat: "earring", el: ["metal"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "화이트 튜브 비즈 3알과 골드 볼 스페이서를 엮어, 한쪽은 긴 골드 체인 드롭으로, 반대쪽은 심플한 숏 드롭으로 마무리한 언밸런스 귀걸이. 움직일 때마다 가볍게 찰랑이는 골드 깃털 참이 여리여리하고 세련된 포인트를 줍니다. 화이트·골드 컬러로 금(金) 기운을 담았습니다. ※ 골드 도금 소재 특성상 변색 방지를 위해 샤워·땀·향수 접촉을 피해 주세요." },
       { id: "gold-pendant-chain-necklace", name: "골드 펜던트 데일리 체인 목걸이 (4종 옵션)", price: "10,900원", cat: "necklace", el: ["metal", "wood"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "얇은 골드 커브 체인에 4가지 골드 펜던트(투각 나뭇잎 · 입체 나무 · 투각 하트 · 원형 생명의 나무) 중 취향대로 고를 수 있는 데일리 목걸이. 가볍고 여리여리한 골드 빛감으로 단품으로도, 다른 목걸이와 레이어드해도 잘 어울립니다. 금(金)과 목(木)의 조화로운 기운을 담았습니다. ※ 골드 도금 소재 특성상 변색 방지를 위해 샤워·땀·향수 접촉을 피해 주세요." },
