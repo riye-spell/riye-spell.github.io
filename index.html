@@ -382,6 +382,22 @@
       display: block;
     }
 
+    .product-badge.sold-out {
+      color: #FFFFFF;
+      background: rgba(122, 106, 96, 0.86);
+      border-color: rgba(122, 106, 96, 0.5);
+    }
+
+    .product-card.sold-out .product-thumb img {
+      opacity: 0.55;
+      filter: grayscale(0.35);
+    }
+
+    .product-card.sold-out .product-price {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
     .product-badge {
       position: absolute;
       top: 8px;
@@ -714,7 +730,7 @@
 
     <section class="section" id="collection">
       <div class="section-head">
-        <h2 class="section-title">전체 컬렉션 <span class="count-pill" id="collectionCount">51</span></h2>
+        <h2 class="section-title">전체 컬렉션 <span class="count-pill" id="collectionCount">52</span></h2>
         <span class="section-note">누르면 상품 페이지로 이동해요</span>
       </div>
 
@@ -726,8 +742,8 @@
       </div>
 
       <div class="filter-row">
-        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (51)</button>
-        <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (28)</button>
+        <button class="filter-btn active" data-cat="all" data-label="전체" type="button">전체 (52)</button>
+        <button class="filter-btn" data-cat="bracelet" data-label="원석 팔찌" type="button">원석 팔찌 (29)</button>
         <button class="filter-btn" data-cat="necklace" data-label="목걸이" type="button">목걸이 (5)</button>
         <button class="filter-btn" data-cat="earring" data-label="귀걸이" type="button">귀걸이 (2)</button>
         <button class="filter-btn" data-cat="set" data-label="세트" type="button">세트 (2)</button>
@@ -809,6 +825,7 @@
   <script src="assets/catalog/461797859.js"></script>
   <script>
     const products = [
+      { id: "amber-point-earth-bracelet", name: "호박 포인트 토(土) 기운 원석팔찌", price: "12,000원", cat: "bracelet", el: ["earth"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "연노랑 반투명 원석들 사이에 따뜻한 호박(앰버) 원석 하나를 포인트로 얹은 데일리 토(土) 기운 팔찌. 2026년 마지막 날 만든 신상으로, 흔들리지 않는 중심과 든든한 재물운 무드로 혼자 차도 레이어드해도 은은하게 빛납니다. 실버 스페이서와 Riye 각인 태그 마감." },
       { id: "butterfly-onyx-bracelet", name: "나비 오닉스 진주 액막이 팔찌", price: "20,500원", cat: "bracelet", el: ["water", "metal"], badge: "액막이", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "부정적인 기운을 막아 주는 블랙 오닉스, 마음을 차분히 지켜 주는 진주(보호·평온·조화), 좋은 변화와 새 출발을 뜻하는 에나멜 나비 참을 골드 트위스트 곡선 바와 함께 한 줄에 담은 액막이 팔찌. 나비 참 색상은 블랙·파랑·분홍 3가지 중 고를 수 있고, 수(水)·금(金) 기운을 담아 요즘 흐름이 막힌 느낌일 때 좋은 변화를 불러오는 무드로 가볍게 채우기 좋습니다." },
       { id: "akmagi-pink-bracelet", name: "액막이·소원성취 금채옥 팔찌 — 분홍", price: "18,000원", cat: "bracelet", el: ["fire"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "복숭아빛 금채옥 분홍과 신백옥 오렌지를 번갈아 엮고, 금박 포인트의 옴자·소원성취·옴자 비즈로 마무리한 액막이 팔찌. 따뜻한 복숭아·코랄 컬러로 화(火) 기운을 담아, 요즘 내 흐름이 좀 막힌 느낌일 때 기운 업·좋은 인연 무드로 가볍게 채우기 좋습니다. 분홍·노랑·그린 3종을 한 번에 담는 3종 세트도 28,000원에 준비되어 있어요." },
       { id: "akmagi-yellow-bracelet", name: "액막이·소원성취 금채옥 팔찌 — 노랑", price: "18,000원", cat: "bracelet", el: ["earth"], badge: "NEW", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop", desc: "노란 금채옥과 투명 호박원석·노란 호박원석을 금박 옴자·소원성취·옴자 비즈와 함께 엮은 액막이 팔찌. 노랑·앰버 컬러로 토(土) 기운을 담아, 든든한 안정과 차곡차곡 모이는 무드로 데일리하게 매치하기 좋습니다. 분홍·노랑·그린 3종을 한 번에 담는 3종 세트도 28,000원에 준비되어 있어요." },
@@ -835,7 +852,7 @@
       { id: "459430965", name: "[1점 한정] 말라카이트 딥에메랄드 골드 파이프 원석팔찌", price: "18,000원", cat: "bracelet", el: ["wood", "metal"], badge: "1점한정", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop/products/13946908083", desc: "※ 골드 도금 소재 특성상 변색 방지를 위해 샤워·땀·향수 접촉을 피해 주세요." },
       { id: "459372310", name: "[1점 한정] 뛰는 토끼 목걸이 네잎클로버 블랙화이트 팔찌 세트", price: "31,000원", cat: "set", el: ["wood", "metal", "water"], badge: "1점한정", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop/products/13943121212" },
       { id: "459372009", name: "[1점 한정] 요정 살구 쌀알비즈 목걸이 레이어드 팔찌 세트", price: "29,000원", cat: "set", el: ["fire", "metal"], badge: "1점한정", shop: "스마트스토어", link: "https://smartstore.naver.com/kiki_tarot_shop/products/13943123744" },
-      { id: "13931885604", name: "천연 페리도트 실버 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", el: ["wood", "metal"], badge: "NEW", shop: "스마트스토어" },
+      { id: "13931885604", name: "천연 페리도트 실버 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", el: ["wood", "metal"], badge: "품절", shop: "스마트스토어" },
       { id: "13931872814", name: "파스텔 핑크·피치 컷팅 원석 레이어드 팔찌", price: "12,000원", cat: "bracelet", el: ["fire"], badge: "2점한정", shop: "스마트스토어" },
       { id: "13931613387", name: "1점 한정 파스텔 칩 원석팔찌 3종", price: "18,000원", cat: "bracelet", el: ["fire", "wood", "earth"], badge: "1점한정", shop: "스마트스토어" },
       { id: "13930129603", name: "신백옥 자수정 하트 원석팔찌", price: "18,000원", cat: "bracelet", el: ["metal", "fire"], badge: "NEW", shop: "스마트스토어" },
@@ -874,7 +891,7 @@
         .map((e) => `<span class="el-tag el-${e}" title="${ELEMENT_LABELS[e]} 기운">${ELEMENT_CHARS[e]}</span>`)
         .join("");
       const a = document.createElement("a");
-      a.className = "product-card";
+      a.className = "product-card" + (p.badge === "품절" ? " sold-out" : "");
       a.dataset.cat = p.cat;
       a.dataset.el = els.join(" ");
       a.href = p.link || `https://smartstore.naver.com/kiki_tarot_shop/products/${p.id}`;
@@ -883,7 +900,7 @@
       a.innerHTML = `
         <div class="product-thumb">
           <img src="${(window.RIYE_THUMBS && window.RIYE_THUMBS[p.id]) || p.img || `assets/catalog/${p.id}.jpg`}" alt="${p.name}" loading="lazy" />
-          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+          ${p.badge ? `<span class="product-badge${p.badge === "품절" ? " sold-out" : ""}">${p.badge}</span>` : ""}
         </div>
         <div class="product-body">
           <div class="product-name">${p.name}</div>
